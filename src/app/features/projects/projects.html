@@ -7,12 +7,41 @@
       </a>
     </div>
     @for (project of projects; track project.name; let i = $index) {
-      <article [id]="'work-' + i" appReveal>
+      <article [id]="'work-' + i" [class.research]="'example' in project" appReveal>
         <div class="project">
-          <a class="preview" [href]="project.url" [attr.aria-label]="'Visit ' + project.name"
-             target="_blank" rel="noopener noreferrer">
-            <img [src]="project.image" loading="lazy" decoding="async" width="1280" height="960" alt="">
-          </a>
+          @if ('example' in project) {
+            @let example = project.example;
+            <figure class="example">
+              <figcaption><app-icon name="table" />Average per record <span>Synthetic example</span></figcaption>
+              <table aria-label="Overall average from two groups of different sizes">
+                <thead>
+                  <tr><th scope="col">Group</th><th scope="col">Records</th><th scope="col">Sum</th><th scope="col">Average</th></tr>
+                </thead>
+                <tbody>
+                  @for (row of example.groups; track row.name) {
+                    <tr><th scope="row">{{ row.name }}</th><td>{{ row.records }}</td><td>{{ row.sum }}</td><td>{{ row.average }}</td></tr>
+                  }
+                </tbody>
+                <tfoot>
+                  <tr><th scope="row">{{ example.total.name }}</th><td>{{ example.total.records }}</td><td>{{ example.total.sum }}</td><td>{{ example.total.average }}</td></tr>
+                </tfoot>
+              </table>
+              <div class="calculation">
+                <div class="weights" aria-hidden="true">
+                  @for (row of example.groups; track row.name) {
+                    <span [style.flex-grow]="row.records">{{ row.name }} · {{ row.records }}</span>
+                  }
+                </div>
+                <strong>{{ example.total.sum }} ÷ {{ example.total.records }} = <em>{{ example.total.average }}</em></strong>
+                <p>{{ example.explanation }}</p>
+              </div>
+            </figure>
+          } @else {
+            <a class="preview" [href]="project.url" [attr.aria-label]="'Visit ' + project.name"
+               target="_blank" rel="noopener noreferrer">
+              <img [src]="project.image" loading="lazy" decoding="async" width="1280" height="960" alt="">
+            </a>
+          }
           <div class="details">
             <p class="category">{{ project.category }}</p>
             <h3>{{ project.name }}</h3>
@@ -24,13 +53,16 @@
             <ul class="tags" aria-label="Technologies and focus areas">
               @for (technology of project.technologies; track technology) { <li>{{ technology }}</li> }
             </ul>
-            <a class="visit" [href]="project.url" target="_blank" rel="noopener noreferrer">
-              <app-icon name="globe" />Visit {{ project.name }}
-            </a>
+            @if ('url' in project) {
+              <a class="visit" [href]="project.url" target="_blank" rel="noopener noreferrer">
+                <app-icon name="globe" />Visit {{ project.name }}
+              </a>
+            }
           </div>
         </div>
-        @if (project.caseStudy; as study) {
-          <details>
+        <app-architecture [diagram]="project.architecture" />
+        @for (study of project.caseStudies; track study.title) {
+          <details [class.messaging]="'scenarios' in study">
             <summary>
               <span>Engineering case study</span>
               <strong>{{ study.title }}</strong>
@@ -38,11 +70,26 @@
             </summary>
             <div class="case-body">
               <p>{{ study.intro }}</p>
-              <ol>
-                @for (step of study.steps; track step.title) {
-                  <li><h4>{{ step.title }}</h4><p>{{ step.description }}</p></li>
-                }
-              </ol>
+              @if ('milestones' in study) {
+                <ul class="milestones" aria-label="Engineering milestones">
+                  @for (item of study.milestones; track item.title) {
+                    <li>
+                      <h4><span>{{ item.value }}</span>{{ item.title }}</h4>
+                      <p>{{ item.detail }}</p>
+                    </li>
+                  }
+                </ul>
+                <p class="note">{{ study.note }}</p>
+              } @else {
+                <ol>
+                  @for (step of study.steps; track step.title) {
+                    <li><h4>{{ step.title }}</h4><p>{{ step.description }}</p></li>
+                  }
+                </ol>
+              }
+              @if ('scenarios' in study) {
+                <app-message-lifecycle [scenarios]="study.scenarios" />
+              }
             </div>
           </details>
         }

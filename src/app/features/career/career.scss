@@ -57,11 +57,71 @@
     border: 2px solid #567bad; background: #0b1220; box-shadow: 0 0 0 5px var(--bg);
   }
   h3 { font-size: clamp(1.42rem, 2.1vw, 2rem); }
-  p { color: #82baff; font-size: 1.1rem; font-weight: 500; margin: .32rem 0 1rem; }
-  ul { font-size: 1.045rem; max-width: 71ch; }
+  .company { color: #82baff; font-size: 1.1rem; font-weight: 500; margin: .32rem 0 1rem; }
+  ul, .overview { font-size: 1.045rem; max-width: 71ch; }
+}
+.impact {
+  container-type: inline-size;
+  margin-block: 1.65rem 1rem;
+  h4 {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .2rem 1rem;
+    margin-bottom: .95rem;
+    font-size: 1.2rem;
+    font-weight: 580;
+    letter-spacing: -.02em;
+  }
+  h4 span {
+    display: flex;
+    flex: 1 auto;
+    align-items: center;
+    gap: 1rem;
+    color: #98b7e8;
+    font-size: .84rem;
+    font-weight: 560;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    &::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+  }
+}
+.achievements {
+  display: grid;
+  gap: .9rem;
+  article {
+    padding: clamp(1.05rem, 3cqi, 1.5rem);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: linear-gradient(135deg, #141f33, #0f1625);
+  }
+  h5 {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    margin: 0;
+    font-size: 1.08rem;
+    line-height: 1.35;
+    font-weight: 570;
+    letter-spacing: -.015em;
+  }
+  app-icon { color: #84baff; font-size: 1.25rem; }
+  strong {
+    display: block;
+    width: fit-content;
+    margin-top: .85rem;
+    font-size: clamp(1.75rem, 4.6cqi, 2.25rem);
+    line-height: 1.1;
+    font-weight: 640;
+    letter-spacing: -.04em;
+  }
+  p { margin-top: .65rem; color: #b3c2d8; }
+}
+@container (min-width: 34rem) {
+  .achievements { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .shortcuts {
-  display: flex; gap: 1.4rem; margin-top: .75rem;
+  display: flex; flex-wrap: wrap; gap: .25rem 1.4rem;
   a { font-size: .95rem; color: #d2e4ff; display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; }
   a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 5px; }
   app-icon { color: var(--blue); }

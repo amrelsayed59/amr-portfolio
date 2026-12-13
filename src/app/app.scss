@@ -56,5 +56,10 @@ footer {
   .actions { display: grid; grid-template-columns: repeat(2, 1fr); }
   .actions .primary { grid-column: 1/-1; }
   .btn { padding-inline: .5rem; }
-  footer p { font-size: .82rem; }
+  footer .wrap { display: grid; grid-template-columns: 1fr auto; row-gap: .9rem; padding-block: 1.5rem; }
+  footer .brand { justify-self: start; }
+  footer p { grid-column: 1 / -1; grid-row: 2; font-size: .88rem; }
+}
+@media (max-width: 360px) {
+  .actions { grid-template-columns: 1fr; }
 }

@@ -36,6 +36,7 @@
               "outputHashing": "all"
             },
             "development": {
+              "ssr": { "entry": "src/server.dev.ts" },
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true

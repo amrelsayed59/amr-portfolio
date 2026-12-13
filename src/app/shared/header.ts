@@ -4,10 +4,11 @@ import {
 } from '@angular/core';
 import { portfolio } from '../core/portfolio';
 import { Icon } from './icon';
+import { SocialLinks } from './social-links';
 
 @Component({
   selector: 'app-header',
-  imports: [Icon],
+  imports: [Icon, SocialLinks],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './header.html',
   styleUrl: './header.scss',

@@ -6,10 +6,11 @@ import { Career } from './features/career/career';
 import { Projects } from './features/projects/projects';
 import { Icon } from './shared/icon';
 import { Reveal } from './shared/reveal';
+import { SocialLinks } from './shared/social-links';
 
 @Component({
   selector: 'app-root',
-  imports: [Header, Home, Career, Projects, Icon, Reveal],
+  imports: [Header, Home, Career, Projects, Icon, Reveal, SocialLinks],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app.html',
   styleUrl: './app.scss',

@@ -1,0 +1,19 @@
+<div class="controls">
+  <h4>Incoming message lifecycle</h4>
+  <div class="switch" role="group" aria-label="Choose the state of the incoming conversation">
+    @for (scenario of scenarios(); track scenario.title; let i = $index) {
+      <button type="button" [attr.aria-pressed]="selected() === i" (click)="selected.set(i)">
+        {{ scenario.title }}
+      </button>
+    }
+  </div>
+</div>
+<div aria-live="polite" aria-atomic="true">
+  @for (scenario of scenarios(); track scenario.title; let i = $index) {
+    <ol [hidden]="selected() !== i" [attr.aria-label]="scenario.title">
+      @for (step of scenario.steps; track step; let n = $index) {
+        <li><span aria-hidden="true">{{ n + 1 }}</span>{{ step }}</li>
+      }
+    </ol>
+  }
+</div>

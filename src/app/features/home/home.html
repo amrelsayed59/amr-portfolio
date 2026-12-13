@@ -30,8 +30,9 @@
         <p class="statement">{{ profile.headline }}</p>
         <p class="summary">{{ profile.description }}</p>
         <div class="actions">
-          <a class="btn primary" href="#projects"><app-icon name="layers" />Explore My Work</a>
-          <a class="btn" href="#contact"><app-icon name="mail" />Get In Touch</a>
+          <a class="btn primary" [href]="profile.cv" download><app-icon name="download" />Download CV</a>
+          <a class="btn" href="#contact"><app-icon name="mail" />Contact Me</a>
+          <a class="work-link" href="#projects"><app-icon name="layers" />Explore My Work</a>
         </div>
         <div class="meta">
           <span><app-icon name="pin" />{{ profile.location }}</span>

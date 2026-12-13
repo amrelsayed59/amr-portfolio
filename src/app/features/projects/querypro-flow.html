@@ -1,0 +1,19 @@
+<div class="source"><app-icon name="api" />{{ flow().source }}</div>
+<div class="response">{{ flow().response }}</div>
+<div class="component" role="group" [attr.aria-label]="flow().component">
+  <h5><app-icon name="screen" />{{ flow().component }}</h5>
+  <ol aria-label="Processing steps">
+    @for (stage of flow().stages; track stage.title) {
+      <li>
+        <strong>{{ stage.title }}</strong>
+        <p>{{ stage.detail }}</p>
+      </li>
+    }
+  </ol>
+</div>
+<h5 class="output">{{ flow().output }}</h5>
+<ul class="views" [attr.aria-label]="flow().output">
+  @for (view of flow().views; track view.title) {
+    <li><app-icon [name]="view.icon" />{{ view.title }}</li>
+  }
+</ul>

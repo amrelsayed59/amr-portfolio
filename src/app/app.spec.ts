@@ -40,15 +40,202 @@ describe('Portfolio', () => {
     expect(toggle.matches(':focus')).toBe(true);
   });
 
-  it('provides real contact links and all three Active Collections layers', async () => {
+  it('offers the same CV in the hero and mobile menu and keeps both hero shortcuts', async () => {
     const { root } = await render();
-    const { linkedin, repositories, cv } = portfolio.personal;
-    expect(root.querySelectorAll('a[href="' + linkedin + '"]')).toHaveLength(2);
-    expect(root.querySelector('#projects a[href="' + repositories + '"]')).toBeTruthy();
-    expect(root.querySelectorAll('header a[download][href="' + cv + '"]')).toHaveLength(2);
-    expect(root.querySelector('#contact a[href="mailto:' + portfolio.personal.email + '"]')).toBeTruthy();
+    const download = `a[download][href="${portfolio.personal.cv}"]`;
+    expect(root.querySelector(`#home ${download}.primary`)?.textContent).toContain('Download CV');
+    expect(root.querySelector(`header nav ${download}`)).toBeTruthy();
+    expect(root.querySelector('#home a[href="#contact"]')).toBeTruthy();
+    expect(root.querySelector('#home a[href="#projects"]')).toBeTruthy();
+  });
+
+  it('links to both profiles and email in the header, contact section and footer', async () => {
+    const { root } = await render();
+    const { linkedin, github, repositories, email } = portfolio.personal;
+    for (const section of ['header', '#contact', 'footer']) {
+      for (const url of [linkedin, github]) {
+        const link = root.querySelector<HTMLAnchorElement>(`${section} a[href="${url}"]`)!;
+        expect(link.target).toBe('_blank');
+        expect(link.relList.contains('noopener')).toBe(true);
+        expect(link.relList.contains('noreferrer')).toBe(true);
+        expect(link.getAttribute('aria-label') || link.textContent.trim()).toBeTruthy();
+      }
+      expect(root.querySelector(`${section} a[href="mailto:${email}"]`)).toBeTruthy();
+    }
+    expect(root.querySelector(`#projects a[href="${repositories}"]`)).toBeTruthy();
     expect(root.querySelector('#contact a[href="tel:+201029052960"]')).toBeTruthy();
-    expect(root.querySelector('details summary')?.textContent).toContain('Active Collections');
-    expect(root.querySelectorAll('details ol li')).toHaveLength(3);
+  });
+
+  it('keeps the Real Data Flow impact cards separate from Sawtak', async () => {
+    const { root } = await render();
+    const impact = root.querySelector('#experience .impact')!;
+    expect(impact.closest('.job')?.querySelector('.company')?.textContent).toContain('RealSoft');
+    expect(impact.textContent).toContain('Real Data Flow');
+    expect(impact.textContent).not.toContain('Sawtak');
+    const cards = [...impact.querySelectorAll('article')];
+    expect(cards).toHaveLength(4);
+    const queryPro = cards.find((card) => card.textContent.includes('QueryPro'));
+    expect(queryPro).toBeDefined();
+    expect(queryPro?.textContent).not.toContain('Active Collections');
+    expect(impact.textContent).toContain('Active Collections');
+  });
+
+  it('presents two independent case studies under Real Data Flow', async () => {
+    const { root } = await render();
+    const project = root.querySelector('#work-1')!;
+    expect(project.querySelector('h3')?.textContent).toContain('Real Data Flow');
+    expect(project.querySelector('.details')?.textContent).toMatch(/DataPortal.*QueryPro/s);
+    const studies = project.querySelectorAll('details');
+    expect(studies).toHaveLength(2);
+    const titles = ['Active Collections', 'QueryPro Server-Driven UI'];
+    for (const [index, study] of studies.entries()) {
+      const summary = study.querySelector('summary')!;
+      expect(summary.textContent).toContain(titles[index]);
+      expect(study.querySelectorAll('ol > li')).toHaveLength(3);
+      summary.click();
+    }
+    expect([...studies].every((study) => study.open)).toBe(true);
+  });
+
+  it('switches between Active Collections and QueryPro without mixing their flows', async () => {
+    const { fixture, root } = await render();
+    const diagram = root.querySelector('#work-1 app-architecture')!;
+    const [collections, queryPro] = diagram.querySelectorAll<HTMLButtonElement>('button[aria-pressed]');
+    const exchange = diagram.querySelector<HTMLElement>('[data-flow="exchange"]')!;
+    const panel = diagram.querySelector<HTMLElement>('[data-flow="querypro"]')!;
+
+    expect(collections.textContent).toContain('Active Collections');
+    expect(collections.getAttribute('aria-pressed')).toBe('true');
+    expect(exchange.hidden).toBe(false);
+    expect(panel.hidden).toBe(true);
+    const titles = Array.from(exchange.querySelectorAll('.node strong'), (node) =>
+      node.textContent.trim(),
+    );
+    expect(titles).toEqual(['Angular application', 'Node.js & NestJS', 'PostgreSQL']);
+
+    expect(queryPro.textContent).toContain('QueryPro');
+    queryPro.click();
+    await fixture.whenStable();
+    expect(collections.getAttribute('aria-pressed')).toBe('false');
+    expect(queryPro.getAttribute('aria-pressed')).toBe('true');
+    expect(exchange.hidden).toBe(true);
+    expect(panel.hidden).toBe(false);
+    expect(panel.querySelectorAll('app-querypro-flow')).toHaveLength(1);
+    for (const label of [
+      'Chatbot API', 'Structured UI Response', 'QueryPro Angular Component',
+      'Response Processing', 'Presentation State', 'Conditional Rendering',
+      'Predefined Reusable Angular Views',
+    ]) {
+      expect(panel.textContent).toContain(label);
+    }
+    const views = panel.querySelectorAll('app-querypro-flow ul.views > li');
+    expect(Array.from(views, (view) => view.textContent.trim())).toEqual([
+      'Resource Cards', 'Leaflet Maps', 'Summary', 'Data Tables', 'Charts',
+    ]);
+  });
+
+  it('presents Pivot Engine independently with a labelled example and an expandable review', async () => {
+    const { fixture, root } = await render();
+    const project = root.querySelector('#work-2')!;
+    expect(project.querySelector('h3')?.textContent).toBe('Pivot Engine');
+    expect(project.querySelector('iframe, a, img')).toBeNull();
+    expect(project.querySelector('figcaption')?.textContent).toContain('Synthetic example');
+    const rows = [...project.querySelectorAll('table tr')].slice(1);
+    const values = rows.map(row => [...row.querySelectorAll('td')].map(cell => Number(cell.textContent)));
+    const [a, b, total] = values;
+    expect(total[0]).toBe(a[0] + b[0]);
+    expect(total[1]).toBe(a[1] + b[1]);
+    for (const [count, sum, mean] of values) expect(mean).toBe(sum / count);
+    const study = project.querySelector<HTMLDetailsElement>('details')!;
+    const summary = study.querySelector('summary')!;
+    expect(study.open).toBe(false);
+    summary.click();
+    await fixture.whenStable();
+    expect(study.open).toBe(true);
+    expect(study.textContent).toContain('Beyond Vibe Coding');
+    expect(study.querySelectorAll('.milestones li')).toHaveLength(3);
+    summary.click();
+    expect(study.open).toBe(false);
+  });
+
+  it('distinguishes the AI review workflow from the two Pivot Engine execution paths', async () => {
+    const { fixture, root } = await render();
+    const diagram = root.querySelector('#work-2 app-architecture')!;
+    const [workflow, architecture] = diagram.querySelectorAll<HTMLButtonElement>('button');
+    const steps = diagram.querySelector<HTMLElement>('[data-flow="workflow"]')!;
+    const pivot = diagram.querySelector<HTMLElement>('[data-flow="pivot"]')!;
+    expect(steps.hidden).toBe(false);
+    expect(pivot.hidden).toBe(true);
+    expect(steps.textContent).toMatch(/Owner.*Codex.*Claude.*Owner/s);
+    architecture.click();
+    await fixture.whenStable();
+    expect(steps.hidden).toBe(true);
+    expect(architecture.getAttribute('aria-pressed')).toBe('true');
+    expect(pivot.hidden).toBe(false);
+    const [local, remote] = pivot.querySelectorAll('.modes ol');
+    expect(local.textContent).toMatch(/Pivot Viewer.*Client Session Engine.*TypeScript Pivot Kernel.*Grid Adapter/s);
+    expect(local.textContent).not.toContain('PB03');
+    expect(remote.textContent).toMatch(/PB03.*Query service.*aggregates.*PB03 response checks/s);
+    expect(remote.textContent).not.toContain('Angular');
+    expect(root.querySelector<HTMLElement>('[data-flow="exchange"]')?.hidden).toBe(false);
+    workflow.click();
+    await fixture.whenStable();
+    expect(workflow.getAttribute('aria-pressed')).toBe('true');
+    expect(pivot.hidden).toBe(true);
+  });
+
+  it('shows Sawtak’s messaging architecture as a single real-time flow', async () => {
+    const { root } = await render();
+    const diagram = root.querySelector('#work-0 app-architecture')!;
+    expect(diagram.querySelectorAll('[data-flow]')).toHaveLength(1);
+    expect(diagram.querySelector('button[aria-pressed]')).toBeNull();
+    const panel = diagram.querySelector<HTMLElement>('[data-flow="realtime"]')!;
+    expect(panel.hidden).toBe(false);
+    const flow = panel.querySelector('app-messaging-flow')!;
+    for (const label of [
+      'Angular frontend', 'Inbox Component', 'Header and Notifications',
+      'Centralized Socket Service', 'RxJS Subjects', 'Observables', 'REST API Integration',
+      'NestJS Socket.IO Gateway', 'Chat APIs', 'Notification APIs',
+    ]) {
+      expect(flow.textContent).toContain(label);
+    }
+  });
+
+  it('expands the Sawtak case study and switches between open and closed conversations', async () => {
+    const { fixture, root } = await render();
+    const study = root.querySelector<HTMLDetailsElement>('#work-0 details')!;
+    const summary = study.querySelector('summary')!;
+    expect(summary.textContent).toContain('Real-Time Messaging & Event-Driven Frontend Architecture');
+    expect(study.open).toBe(false);
+    summary.click();
+    await fixture.whenStable();
+    expect(study.open).toBe(true);
+
+    const lifecycle = study.querySelector('app-message-lifecycle')!;
+    const buttons = [...lifecycle.querySelectorAll<HTMLButtonElement>('button[aria-pressed]')];
+    const lists = [...lifecycle.querySelectorAll('ol')];
+    expect(buttons.map((button) => button.textContent.trim())).toEqual([
+      'Conversation open', 'Conversation closed',
+    ]);
+    expect(lists.map((list) => list.querySelectorAll('li').length)).toEqual([6, 4]);
+    const expectSelected = (selected: number) => {
+      buttons.forEach((button, i) => {
+        expect(button.getAttribute('aria-pressed')).toBe(String(i === selected));
+        expect(lists[i].hidden).toBe(i !== selected);
+      });
+    };
+
+    expectSelected(0);
+    expect(lists[0].textContent).toContain('RxJS');
+    expect(lists[0].textContent).toMatch(/conversation ID/i);
+    expect(lists[0].textContent).toContain('REST');
+    buttons[1].click();
+    await fixture.whenStable();
+    expectSelected(1);
+    expect(lists[1].textContent).toMatch(/unread/i);
+    expect(lists[1].textContent).toMatch(/active conversation/i);
+    buttons[0].click();
+    await fixture.whenStable();
+    expectSelected(0);
   });
 });

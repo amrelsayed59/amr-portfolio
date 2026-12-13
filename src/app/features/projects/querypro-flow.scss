@@ -1,0 +1,190 @@
+:host {
+  --api: #79e0cf;
+  --client: #8cbfff;
+  --view: #b7a6ff;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+h5, .source, .views li {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .65rem;
+  font-size: 1.05rem;
+  letter-spacing: -.014em;
+  font-weight: 590;
+  line-height: 1.35;
+  margin: 0;
+}
+app-icon { font-size: 1.3rem; }
+.source {
+  padding: .7rem 1.35rem;
+  border-radius: 12px;
+  color: var(--api);
+  border: 1px solid #65e3d75e;
+  background: #102731;
+}
+.response {
+  color: var(--api);
+  font-size: .9rem;
+  font-weight: 520;
+  display: grid;
+  justify-items: center;
+  gap: .2rem;
+  &::before, &::after {
+    content: '';
+    height: 1.2rem;
+    border-left: 2px solid currentColor;
+  }
+}
+.component {
+  width: min(100%, 64rem);
+  background: linear-gradient(115deg, #142640, #121e35);
+  border: 1px solid #80baff63;
+  border-radius: 15px;
+  position: relative;
+  padding: 1.15rem clamp(.85rem, 2.4cqi, 2rem) 1.35rem;
+  h5 { color: var(--client); }
+}
+ol, .views {
+  display: grid;
+  list-style: none;
+  padding: 0;
+  width: 100%;
+}
+ol {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #8cbfff30;
+  strong { font-weight: 570; }
+  p { margin-top: .25rem; color: #b4c3d9; font-size: .92rem; line-height: 1.5; text-wrap: balance; }
+}
+li { position: relative; }
+.component::before, .output::before, li::before,
+ol li + li::after, .output::after, .views::before {
+  content: '';
+  position: absolute;
+}
+// Arrowheads point down the response path and across the three Angular steps.
+.component::before, .output::before, .views li::before, ol li + li::before {
+  width: 8px;
+  height: 8px;
+  border: solid var(--view);
+  border-width: 0 2px 2px 0;
+  top: -12px;
+  left: calc(50% - 5px);
+  transform: rotate(45deg);
+}
+.component::before { border-color: var(--api); }
+ol li + li::before {
+  top: calc(50% - 5px);
+  left: -1.1rem;
+  border-color: var(--client);
+  transform: rotate(-45deg);
+}
+ol li + li::after {
+  top: calc(50% - 1px);
+  left: -2.5rem;
+  width: 2rem;
+  border-top: 2px solid var(--client);
+}
+.output {
+  position: relative;
+  color: var(--view);
+  margin: 2.3rem 0 2.5rem;
+  font-size: 1rem;
+  &::after {
+    left: calc(50% - 1px);
+    top: -2.3rem;
+    height: 2.15rem;
+    border-left: 2px solid;
+  }
+}
+.views {
+  position: relative;
+  grid-template-columns: repeat(5, 1fr);
+  &::before {
+    left: 10%;
+    right: 10%;
+    top: -1.5rem;
+    border-top: 2px solid var(--view);
+  }
+  &::after {
+    content: '';
+    position: absolute;
+    left: calc(50% - 1px);
+    top: -2.2rem;
+    height: .75rem;
+    border-left: 2px solid var(--view);
+  }
+  li {
+    background: #1a1c36;
+    border: 1px solid #a79cff5c;
+    margin-inline: .4rem;
+    border-radius: 11px;
+    padding: 1rem .25rem;
+    font-size: .96rem;
+    font-weight: 540;
+    flex-direction: column;
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 100%;
+      height: 1.5rem;
+      border-left: 2px solid var(--view);
+    }
+  }
+  app-icon { font-size: 1.45rem; color: var(--view); }
+}
+@container (max-width: 44rem) {
+  .component { text-align: left; }
+  .component h5 { justify-content: start; }
+  ol {
+    grid-template-columns: 1fr;
+    gap: 2.4rem;
+    li + li::before { top: -.95rem; left: .4rem; transform: rotate(45deg); }
+    li + li::after {
+      top: -2.05rem;
+      left: calc(.4rem + 4px);
+      height: 1.65rem;
+      width: 0;
+      border-left: 2px solid var(--client);
+      border-top: 0;
+    }
+  }
+  .output { margin-bottom: 1.85rem; }
+  .views {
+    grid-template-columns: 1fr;
+    gap: .55rem;
+    padding-left: 2rem;
+    &::before {
+      left: .5rem;
+      right: 50%;
+      top: -1.1rem;
+      bottom: 1.55rem;
+      border-left: 2px solid var(--view);
+      border-top-left-radius: 10px;
+    }
+    &::after { top: -1.75rem; }
+    li {
+      margin: 0;
+      min-height: 3.1rem;
+      flex-direction: row;
+      justify-content: start;
+      padding: .65rem 1rem;
+      &::before { top: calc(50% - 5px); left: -12px; transform: rotate(-45deg); }
+      &::after {
+        left: calc(-1.5rem - 1px);
+        top: calc(50% - 1px);
+        bottom: auto;
+        width: 1.5rem;
+        height: auto;
+        border-left: none;
+        border-top: 2px solid var(--view);
+      }
+    }
+  }
+}

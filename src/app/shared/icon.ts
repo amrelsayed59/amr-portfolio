@@ -1,6 +1,14 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 const shapes = {
+  arrow: 'M3 12h18m-6-6 6 6-6 6',
+  exchange: 'M3 8h18l-4-4M21 16H3l4 4',
+  chat: 'M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 3V6a2 2 0 0 1 2-2ZM7 9h10M7 13h6',
+  bell: 'M6 10a6 6 0 0 1 12 0c0 5 2 5 2 7H4c0-2 2-2 2-7ZM10 20a2.4 2.4 0 0 0 4 0M12 2v2',
+  cards: 'M3 7h14v13H3zM7 3h14v13M6 11h8M6 15h5',
+  summary: 'M4 4h11M4 9h16M4 14h16M4 19h9',
+  table: 'M3 4h18v16H3zM3 9h18M3 14.5h18M10 9v11',
+  chart: 'M3 3v18h18M8 16v-5M13 16V5M18 16V8',
   download: 'M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4',
   mail: 'M4 4.5h16A2 2 0 0 1 22 6.5v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM3 6l9 7 9-7',
   phone: 'M21 16.5V20a2 2 0 0 1-2 2C10 21 3 14 2 5a2 2 0 0 1 2-2h3.5l2.1 5-2.2 2.3a17 17 0 0 0 6.3 6.3l2.3-2.2Z',

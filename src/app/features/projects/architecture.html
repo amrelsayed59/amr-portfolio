@@ -1,0 +1,56 @@
+<figure [attr.aria-label]="diagram().title">
+  <figcaption>
+    <h4><app-icon name="layers" />{{ diagram().title }}</h4>
+    @if (diagram().flows.length > 1) {
+      <div class="switch" role="group" aria-label="Choose an architecture flow">
+        @for (flow of diagram().flows; track flow.kind; let i = $index) {
+          <button type="button" [attr.aria-pressed]="selected() === i" (click)="selected.set(i)">
+            {{ flow.name }}
+          </button>
+        }
+      </div>
+    } @else {
+      <span class="protocol">{{ diagram().flows[0].name }}</span>
+    }
+  </figcaption>
+  <div aria-live="polite">
+    @for (flow of diagram().flows; track flow.kind; let i = $index) {
+      <div role="group" [attr.aria-label]="flow.name" [attr.data-flow]="flow.kind" [hidden]="selected() !== i">
+        @if (flow.kind === 'querypro') {
+          <app-querypro-flow class="path" [flow]="flow" />
+        } @else if (flow.kind === 'realtime') {
+          <app-messaging-flow class="path" [flow]="flow" />
+        } @else if (flow.kind === 'workflow' || flow.kind === 'pivot') {
+          <app-pivot-flow class="path" [flow]="flow" />
+        } @else {
+          <div class="path">
+            @for (node of flow.nodes; track node.title) {
+              <div class="node" [attr.data-layer]="node.layer">
+                <span><app-icon [name]="node.icon" />{{ node.layer }}</span>
+                <strong>{{ node.title }}</strong>
+                <p>{{ node.detail }}</p>
+              </div>
+              @if (node.link; as link) {
+                @let nextLayer = flow.nodes[$index + 1].layer;
+                <div class="connector" role="img"
+                     [attr.aria-label]="node.layer + ' to ' + nextLayer + ', ' + link.forward + '. ' +
+                       nextLayer + ' to ' + node.layer + ', ' + link.reverse + '.'">
+                  <span>{{ link.forward }}<i aria-hidden="true"></i></span>
+                  <span class="return">{{ link.reverse }}<i aria-hidden="true"></i></span>
+                </div>
+              }
+            }
+          </div>
+        }
+        <div class="caption">
+          <div class="legend" role="group" aria-label="Diagram key">
+            @for (label of flow.legend; track label; let first = $first) {
+              <span [class.return]="!first"><i aria-hidden="true"></i>{{ label }}</span>
+            }
+          </div>
+          <p>{{ flow.insight }}</p>
+        </div>
+      </div>
+    }
+  </div>
+</figure>

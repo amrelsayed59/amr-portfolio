@@ -1,0 +1,37 @@
+@let diagram = flow();
+@if (diagram.kind === 'workflow') {
+  <ol class="workflow" aria-label="From human direction to acceptance">
+    @for (phase of diagram.phases; track phase.label; let i = $index) {
+      <li>
+        <div class="actor"><app-icon [name]="phase.icon" />{{ phase.actor }}</div>
+        <h5><span>0{{ i + 1 }}</span>{{ phase.label }}</h5>
+        @for (step of phase.steps; track step; let last = $last) {
+          <p>{{ step }}</p>
+          @if (!last) { <app-icon class="down" name="arrow" /> }
+        }
+      </li>
+    }
+  </ol>
+} @else {
+  <section class="contract">
+    <h5><app-icon name="book" />Report contract</h5>
+    <dl>
+      @for (rule of diagram.contract; track rule.title) {
+        <div><dt>{{ rule.title }}</dt><dd>{{ rule.detail }}</dd></div>
+      }
+    </dl>
+  </section>
+  <div class="modes">
+    @for (mode of diagram.paths; track mode.title) {
+      <section>
+        <app-icon class="down" name="arrow" />
+        <h5><app-icon [name]="mode.icon" />{{ mode.title }}<span>{{ mode.context }}</span></h5>
+        <ol [attr.aria-label]="mode.title">
+          @for (node of mode.nodes; track node.title) {
+            <li><strong>{{ node.title }}</strong><p>{{ node.detail }}</p></li>
+          }
+        </ol>
+      </section>
+    }
+  </div>
+}

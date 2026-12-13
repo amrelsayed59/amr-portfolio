@@ -10,17 +10,10 @@
         <a [href]="'#' + link.id" [attr.aria-current]="active() === link.id ? 'location' : null"
            (click)="open.set(false)">{{ link.label }}</a>
       }
-      <a class="download mobile" [href]="personal.cv" download (click)="open.set(false)">
+      <a class="download" [href]="personal.cv" download (click)="open.set(false)">
         <app-icon name="download" />Download CV
       </a>
     </nav>
-    <div class="socials">
-      <a [href]="personal.github" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><app-icon name="github" /></a>
-      <a [href]="personal.linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><app-icon name="linkedin" /></a>
-      <a [href]="'mailto:' + personal.email" aria-label="Email Amr"><app-icon name="mail" /></a>
-      <a class="download desktop" [href]="personal.cv" download>
-        <app-icon name="download" />Download CV
-      </a>
-    </div>
+    <app-social-links />
   </div>
 </header>

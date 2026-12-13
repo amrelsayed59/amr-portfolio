@@ -50,7 +50,7 @@
       </div>
       <div class="actions">
         <a class="btn primary" [href]="'mailto:' + profile.email"><app-icon name="mail" />Send Email</a>
-        <a class="btn" [href]="profile.linkedin" target="_blank" rel="noopener noreferrer"><app-icon name="linkedin" />Visit LinkedIn</a>
+        <a class="btn" [href]="profile.linkedin" target="_blank" rel="noopener noreferrer"><app-icon name="linkedin" />View LinkedIn</a>
         <a class="btn" [href]="profile.github" target="_blank" rel="noopener noreferrer"><app-icon name="github" />View GitHub</a>
       </div>
     </div>
@@ -60,5 +60,6 @@
   <div class="wrap">
     <a href="#home" class="brand" aria-label="AMR. Back to home">AMR<span>.</span></a>
     <p>{{ profile.name }} · {{ profile.location }}</p>
+    <app-social-links />
   </div>
 </footer>

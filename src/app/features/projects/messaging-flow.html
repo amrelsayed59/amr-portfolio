@@ -1,0 +1,57 @@
+<section class="frontend" aria-label="My Angular frontend contribution">
+  <h5><app-icon name="screen" />Angular frontend<span>My contribution</span></h5>
+  <div class="components pair">
+    @for (component of flow().components; track component.title) {
+      <div>
+        <strong><app-icon [name]="component.icon" />{{ component.title }}</strong>
+        <p>{{ component.detail }}</p>
+      </div>
+    }
+  </div>
+
+  <div class="pair">
+    <div class="socket">
+      <div class="traffic">
+        <span><app-icon name="arrow" />Send messages</span>
+        <span><app-icon class="up" name="arrow" />Update views</span>
+      </div>
+      <div class="service">
+        <strong><app-icon name="git" />{{ flow().socket.title }}</strong>
+        <p>{{ flow().socket.detail }}</p>
+        <ol aria-label="Incoming events reach subscribers in this order">
+          @for (stage of flow().socket.pipeline; track stage; let first = $first) {
+            <li>@if (!first) { <app-icon name="arrow" /> }{{ stage }}</li>
+          }
+        </ol>
+      </div>
+    </div>
+    <div class="rest">
+      <div class="traffic"><span><app-icon name="exchange" />Read and update state</span></div>
+      <div class="service">
+        <strong><app-icon name="api" />{{ flow().rest.title }}</strong>
+        <p>{{ flow().rest.chat }}</p>
+        <p>{{ flow().rest.alerts }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="channels pair" role="group" aria-label="Two-way communication with the backend">
+  <span><app-icon name="exchange" />Socket.IO</span>
+  <span><app-icon name="exchange" />HTTP</span>
+</div>
+
+<section class="backend" aria-label="Backend integration boundary">
+  <h5><app-icon name="layers" />Backend integration boundary</h5>
+  <div class="pair">
+    <div>
+      <strong>{{ flow().gateway.title }}</strong>
+      <p>{{ flow().gateway.detail }}</p>
+    </div>
+    <div class="apis">
+      @for (api of flow().apis; track api.title) {
+        <div><strong>{{ api.title }}</strong><p>{{ api.detail }}</p></div>
+      }
+    </div>
+  </div>
+</section>

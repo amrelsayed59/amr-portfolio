@@ -36,16 +36,30 @@
         </div>
         <div class="role">
           <h3>{{ job.role }}</h3>
-          <p>{{ job.company }}</p>
-          <ul class="bullets">
-            @for (point of job.points; track point) { <li>{{ point }}</li> }
-          </ul>
-          @if ($first) {
+          <p class="company">{{ job.company }}</p>
+          @if (job.impact; as impact) {
+            @for (point of job.points; track point) { <p class="overview">{{ point }}</p> }
+            <section class="impact">
+              <h4>{{ impact.project }} <span>Engineering impact</span></h4>
+              <div class="achievements">
+                @for (card of impact.cards; track card.title) {
+                  <article>
+                    <h5><app-icon [name]="card.icon" />{{ card.title }}</h5>
+                    @if (card.metric) { <strong class="gradient">{{ card.metric }}</strong> }
+                    <p>{{ card.description }}</p>
+                  </article>
+                }
+              </div>
+            </section>
             <div class="shortcuts">
               @for (project of content.projects; track project.name; let i = $index) {
                 <a [href]="'#work-' + i"><app-icon name="layers" />{{ project.name }}</a>
               }
             </div>
+          } @else {
+            <ul class="bullets">
+              @for (point of job.points; track point) { <li>{{ point }}</li> }
+            </ul>
           }
         </div>
       </li>
