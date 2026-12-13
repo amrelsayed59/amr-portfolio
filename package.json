@@ -1,0 +1,33 @@
+{
+  "name": "amr-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "^22.22.3 || ^24.15.0 || ^26.0.0" },
+  "scripts": {
+    "start": "ng serve",
+    "build": "ng build && node scripts/finalize-site.mjs",
+    "test": "ng test --watch=false"
+  },
+  "dependencies": {
+    "@angular/common": "22.3.3",
+    "@angular/compiler": "22.3.3",
+    "@angular/core": "22.3.3",
+    "@angular/platform-browser": "22.3.3",
+    "@angular/platform-server": "22.3.3",
+    "@angular/router": "22.3.3",
+    "@angular/ssr": "22.3.1",
+    "@fontsource-variable/geist": "5.3.1",
+    "rxjs": "7.8.2",
+    "tslib": "2.9.1"
+  },
+  "devDependencies": {
+    "@angular/build": "22.3.1",
+    "@angular/cli": "22.3.1",
+    "@angular/compiler-cli": "22.3.3",
+    "@types/node": "^22.19.21",
+    "jsdom": "31.2.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

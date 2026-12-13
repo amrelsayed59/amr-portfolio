@@ -1,0 +1,62 @@
+<section id="home" aria-labelledby="hero-title">
+  <div class="hero">
+    <div class="wrap hero-layout">
+      <div class="copy">
+        <p class="kicker">{{ profile.name }}</p>
+        <h1 id="hero-title">{{ title }} <span class="gradient">{{ emphasis }}.</span></h1>
+        <div class="stack">
+          <span>{{ stack[0] }}</span>
+          <span>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <defs><linearGradient id="angular-color" x1="0" x2=".8" y1="1" y2="0">
+                <stop stop-color="#ff3c49"/><stop offset=".55" stop-color="#f50575"/><stop offset="1" stop-color="#c746ff"/>
+              </linearGradient></defs>
+              <path fill="url(#angular-color)" d="M12 0 1 4l1.6 14.1L12 24l9.4-5.9L23 4Z"/>
+              <path fill="#fff" fill-rule="evenodd" d="M12 3 4.9 19h2.8l1.4-3.6h5.8l1.4 3.6h2.8Zm0 5.3 2 4.8h-4Z"/>
+            </svg>{{ stack[1] }}
+          </span>
+          <span>
+            <svg aria-hidden="true" viewBox="-12 -12 24 24" fill="none" stroke="#59d2f7" stroke-width="1.15">
+              <ellipse rx="11" ry="4.3"/><ellipse rx="11" ry="4.3" transform="rotate(60)"/><ellipse rx="11" ry="4.3" transform="rotate(120)"/><circle r="1.7" fill="#59d2f7"/>
+            </svg>{{ stack[2] }}
+          </span>
+          <span>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <rect width="24" height="24" rx="2.5" fill="#3685db"/>
+              <path fill="#fff" d="M4 10h9v2H9.7v9H7.3v-9H4Zm10.2 8.2q1.5 1.1 3.2 1.1 1.8 0 1.8-1.2c0-2-5.1-1.6-5.1-5.2 0-2.2 1.8-3.2 4.1-3.2q1.5 0 2.7.5v2.2q-1.3-.7-2.7-.7-1.7 0-1.7 1.1c0 1.8 5.1 1.6 5.1 5.1 0 2.3-1.6 3.4-4.3 3.4q-1.8 0-3.1-.7Z"/>
+            </svg>{{ stack[3] }}
+          </span>
+        </div>
+        <p class="statement">{{ profile.headline }}</p>
+        <p class="summary">{{ profile.description }}</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects"><app-icon name="layers" />Explore My Work</a>
+          <a class="btn" href="#contact"><app-icon name="mail" />Get In Touch</a>
+        </div>
+        <div class="meta">
+          <span><app-icon name="pin" />{{ profile.location }}</span>
+          <span><i></i>{{ profile.availability }}</span>
+        </div>
+      </div>
+      <div class="visual" aria-hidden="true">
+        <div class="grid"></div>
+        <div class="orbit"></div>
+        <div class="orbit second"></div>
+        <div class="stars"></div>
+        <img src="images/code-1152.webp" srcset="images/code-640.webp 640w, images/code-1152.webp 1152w"
+             sizes="(max-width: 760px) 75vw, (max-width: 1500px) 39vw, 570px"
+             width="1152" height="1152" fetchpriority="high" alt="">
+      </div>
+    </div>
+  </div>
+  <div class="metrics" appReveal>
+    <dl class="wrap" aria-label="Engineering highlights">
+      @for (stat of stats; track stat.label; let i = $index) {
+        <div [style.--index]="i">
+          <dt><app-icon [name]="icons[i]" />{{ stat.label }}</dt>
+          <dd>{{ stat.value }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>

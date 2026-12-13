@@ -1,0 +1,64 @@
+<a class="skip" href="#main">Skip to content</a>
+<app-header />
+<main id="main">
+  <app-home />
+  <app-career />
+  <app-projects />
+  <section class="wrap block split" appReveal aria-labelledby="approach">
+    <h2 id="approach">Engineering <span class="gradient">approach</span></h2>
+    <ul class="principles">
+      @for (principle of approach; track principle.title; let i = $index) {
+        <li>
+          <app-icon [name]="principles[i]" />
+          <div><h3>{{ principle.title }}</h3><p>{{ principle.description }}</p></div>
+        </li>
+      }
+    </ul>
+  </section>
+  <section class="wrap block education" appReveal aria-labelledby="education">
+    <h2 class="section-title" id="education">Education &amp; <span class="gradient">development</span></h2>
+    <div class="columns">
+      <div>
+        <h3><app-icon name="book" />Education</h3>
+        <h4>{{ education.degree }}</h4>
+        <p>{{ education.school }} · {{ education.year }}</p>
+        <p>Grade · {{ education.grade }}</p>
+      </div>
+      <div>
+        <h3><app-icon name="code" />Professional development</h3>
+        @for (diploma of education.diplomas; track diploma.name) {
+          <h4>{{ diploma.name }}</h4>
+          <p>{{ diploma.school }}</p>
+        }
+      </div>
+      <div>
+        <h3><app-icon name="globe" />Languages</h3>
+        @for (language of education.languages; track language.language) {
+          <h4>{{ language.language }}</h4>
+          <p>{{ language.level }}</p>
+        }
+      </div>
+    </div>
+  </section>
+  <section class="block contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap" appReveal>
+      <p class="kicker">Contact</p>
+      <h2 id="contact-title">{{ invitation[0] }}? <span class="gradient">{{ invitation[1] }}</span></h2>
+      <div class="addresses">
+        <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+        <a [href]="phoneHref">{{ profile.phone }}</a>
+      </div>
+      <div class="actions">
+        <a class="btn primary" [href]="'mailto:' + profile.email"><app-icon name="mail" />Send Email</a>
+        <a class="btn" [href]="profile.linkedin" target="_blank" rel="noopener noreferrer"><app-icon name="linkedin" />Visit LinkedIn</a>
+        <a class="btn" [href]="profile.github" target="_blank" rel="noopener noreferrer"><app-icon name="github" />View GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="#home" class="brand" aria-label="AMR. Back to home">AMR<span>.</span></a>
+    <p>{{ profile.name }} · {{ profile.location }}</p>
+  </div>
+</footer>
