@@ -2,6 +2,19 @@ const migration = 'v13 → v21';
 const upgradeScope = '50–100';
 const performanceGain = '~30–40%';
 
+// The primary timeline runs continuously from Otex. Concurrent roles add no time.
+const careerStart = new Date('2018-05-01');
+const firstMonth = careerStart.toLocaleDateString('en-US', {
+  month: 'long', year: 'numeric', timeZone: 'UTC',
+});
+
+export function yearsOfExperience(asOf: Date): number {
+  const years = asOf.getUTCFullYear() - careerStart.getUTCFullYear();
+  return asOf.getUTCMonth() < careerStart.getUTCMonth() ? years - 1 : years;
+}
+
+const experience = `${yearsOfExperience(new Date())}+`;
+
 export const portfolio = {
   personal: {
     name: 'Amr Ahmed Elsayed',
@@ -9,7 +22,7 @@ export const portfolio = {
     specialization: 'Frontend-focused | Angular | React | TypeScript',
     headline: 'I lead frontend modernization and build real-time applications.',
     description:
-      'I’ve spent 7+ years building enterprise software with Angular, React and TypeScript. At RealSoft, I own frontend architecture and deliver features across PostgreSQL, REST APIs and the UI.',
+      `I’ve spent ${experience} years building enterprise software with Angular, React and TypeScript. At RealSoft, I own frontend architecture and deliver features across PostgreSQL, REST APIs and the UI.`,
     location: 'Cairo, Egypt',
     availability: 'Open to Remote / Relocation – GCC',
     email: 'amrelsayed59@outlook.com',
@@ -29,7 +42,7 @@ export const portfolio = {
     { id: 'contact', label: 'Contact' },
   ],
   stats: [
-    { value: '7+', label: 'Years of experience' },
+    { value: experience, label: 'Years of experience' },
     { value: migration, label: 'Angular migration' },
     { value: `~${upgradeScope}`, label: 'Modules & components upgraded' },
     { value: performanceGain, label: 'Performance improvement' },
@@ -153,12 +166,42 @@ export const portfolio = {
       role: 'Frontend Developer',
       company: 'Otex Technology',
       impact: null,
-      dates: 'May 2018 – August 2019',
+      dates: `${firstMonth} – August 2019`,
       location: 'Egypt',
       points: [
         'Built user-facing features and reusable libraries.',
         'Optimized web application performance and implemented client-side input validation.',
       ],
+    },
+  ],
+  partTimeExperiences: [
+    {
+      company: 'eVision – Digital Financial Systems',
+      role: 'Senior Frontend Engineer',
+      dates: 'October 2022 – September 2023',
+      location: 'Egypt · Remote',
+      website: 'https://www.evision360.com',
+      description:
+        'Digital infrastructure software provider serving the finance and banking industry, with solutions covering financial operations, payment processing, compliance, AML screening, fraud risk management, and reconciliation.',
+      skills: [],
+    },
+    {
+      company: 'T2',
+      role: 'Senior Frontend Developer',
+      dates: 'July 2022 – June 2023',
+      location: 'Saudi Arabia · Remote',
+      website: 'https://t2.sa',
+      description: 'A Saudi technology group that builds digital platforms and enterprise software.',
+      skills: ['Angular', 'TypeScript'],
+    },
+    {
+      company: 'Malaeb',
+      role: 'Frontend Developer',
+      dates: 'October 2021 – September 2022',
+      location: 'Bahrain · Remote',
+      website: 'https://malaebapp.com',
+      description: 'A community sports app where people join matches, book venues and discover sports activities.',
+      skills: [],
     },
   ],
   projects: [

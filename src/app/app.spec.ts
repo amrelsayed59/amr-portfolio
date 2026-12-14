@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from './app';
-import { portfolio } from './core/portfolio';
+import { portfolio, yearsOfExperience } from './core/portfolio';
 
 describe('Portfolio', () => {
   beforeEach(() => {
@@ -64,6 +64,53 @@ describe('Portfolio', () => {
     }
     expect(root.querySelector(`#projects a[href="${repositories}"]`)).toBeTruthy();
     expect(root.querySelector('#contact a[href="tel:+201029052960"]')).toBeTruthy();
+  });
+
+  it('counts elapsed career years from May 2018 without adding overlapping roles', () => {
+    expect(yearsOfExperience(new Date('2022-08-01'))).toBe(4);
+    expect(yearsOfExperience(new Date('2023-03-01'))).toBe(4);
+    expect(yearsOfExperience(new Date('2026-04-30'))).toBe(7);
+    expect(yearsOfExperience(new Date('2026-05-01'))).toBe(8);
+    expect(portfolio.personal.description).toContain(`${portfolio.stats[0].value} years`);
+  });
+
+  it('keeps concurrent part-time roles outside the four-job primary timeline', async () => {
+    const { root } = await render();
+    const jobs = [...root.querySelectorAll('#experience .timeline .job')];
+    expect(jobs.map(job => job.querySelector('.company')?.textContent.trim())).toEqual([
+      'RealSoft Advanced Applications', 'Micro Engineering (METI)', 'Safa Soft Technology', 'Otex Technology',
+    ]);
+    const dates = [
+      'February 2023 – Present', 'May 2021 – February 2023',
+      'August 2019 – May 2021', 'May 2018 – August 2019',
+    ];
+    jobs.forEach((job, i) => expect(job.querySelector('.when')?.textContent).toContain(dates[i]));
+
+    const section = root.querySelector('#experience .part-time')!;
+    expect(section.textContent).toContain('T2 overlapped first with Malaeb and then with eVision');
+    const cards = [...section.querySelectorAll('article')];
+    const roles = [
+      ['eVision – Digital Financial Systems', 'Senior Frontend Engineer', 'October 2022 – September 2023', 'Egypt · Remote', 'https://www.evision360.com/'],
+      ['T2', 'Senior Frontend Developer', 'July 2022 – June 2023', 'Saudi Arabia · Remote', 'https://t2.sa/'],
+      ['Malaeb', 'Frontend Developer', 'October 2021 – September 2022', 'Bahrain · Remote', 'https://malaebapp.com/'],
+    ];
+    expect(cards).toHaveLength(roles.length);
+    cards.forEach((card, i) => {
+      const [company, role, dates, location, website] = roles[i];
+      expect(card.querySelector('h4')?.textContent).toBe(role);
+      expect(card.querySelector('.badge')?.textContent).toBe('Part-time');
+      expect(card.textContent).toContain(dates);
+      expect(card.textContent).toContain(location);
+      const link = card.querySelector('a')!;
+      expect(link.textContent.trim()).toBe(company);
+      expect(link.href).toBe(website);
+      expect(link.target).toBe('_blank');
+      expect(link.relList.contains('noopener') && link.relList.contains('noreferrer')).toBe(true);
+    });
+    expect(cards[0].querySelector('p')?.textContent).toBe(portfolio.partTimeExperiences[0].description);
+    expect(cards[0].querySelector('.tags')).toBeNull();
+    expect(Array.from(cards[1].querySelectorAll('.tags li'), tag => tag.textContent)).toEqual(['Angular', 'TypeScript']);
+    expect(cards[2].querySelector('.tags')).toBeNull();
   });
 
   it('keeps the Real Data Flow impact cards separate from Sawtak', async () => {

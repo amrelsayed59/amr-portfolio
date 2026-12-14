@@ -28,7 +28,7 @@
 </section>
 <section id="experience" class="block wrap" aria-labelledby="experience-title">
   <h2 class="section-title" id="experience-title" appReveal>Professional <span class="gradient">experience</span></h2>
-  <ol class="timeline">
+  <ol class="timeline" aria-label="Primary professional experience">
     @for (job of content.experiences; track job.company) {
       <li class="job" appReveal>
         <div class="when">{{ job.dates }}
@@ -65,4 +65,34 @@
       </li>
     }
   </ol>
+  <section class="part-time" aria-labelledby="part-time-title">
+    <div appReveal>
+      <h3 id="part-time-title">Additional <span class="gradient">part-time experience</span></h3>
+      <p>I held these roles alongside my primary employment. My time at T2 overlapped first with Malaeb and then with eVision.</p>
+    </div>
+    <div class="engagements">
+      @for (job of content.partTimeExperiences; track job.company) {
+        <article appReveal>
+          <div class="period">
+            <span class="badge">Part-time</span>
+            <span>{{ job.dates }}</span>
+          </div>
+          <h4>{{ job.role }}</h4>
+          <div class="employer">
+            <a [href]="job.website" target="_blank" rel="noopener noreferrer"
+               [attr.aria-label]="job.company + ' website (opens in a new tab)'">
+              {{ job.company }}<app-icon name="arrow" />
+            </a>
+            <span><app-icon name="globe" />{{ job.location }}</span>
+          </div>
+          <p>{{ job.description }}</p>
+          @if (job.skills.length) {
+            <ul class="tags" [attr.aria-label]="'Skills used at ' + job.company">
+              @for (skill of job.skills; track skill) { <li>{{ skill }}</li> }
+            </ul>
+          }
+        </article>
+      }
+    </div>
+  </section>
 </section>
