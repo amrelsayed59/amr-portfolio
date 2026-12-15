@@ -106,7 +106,7 @@ export const portfolio = {
       role: 'Senior Frontend Engineer',
       company: 'RealSoft Advanced Applications',
       dates: 'February 2023 – Present',
-      location: 'Remote',
+      location: 'Jordan . Remote',
       points: [
         'I own frontend architecture for Real Data Flow and Sawtak. I work with backend engineers to define REST APIs and take features from design through production.',
       ],
@@ -145,7 +145,7 @@ export const portfolio = {
       company: 'Micro Engineering (METI)',
       impact: null,
       dates: 'May 2021 – February 2023',
-      location: 'Cairo, Egypt',
+      location: 'Cairo, Egypt . Remote',
       points: [
         'Built and maintained scalable Angular applications.',
         'Improved code quality and made interfaces more consistent across modules.',
